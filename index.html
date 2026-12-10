@@ -1348,7 +1348,7 @@
 
     function formatPriceOrDash(num) {
       if (num === null || num === undefined || num === '' || Number.isNaN(Number(num))) {
-        return '-';
+        return 'Rp.-';
       }
       return 'Rp ' + Number(num).toLocaleString('id-ID');
     }
@@ -1936,7 +1936,7 @@
       const total = hasPrice ? (subtotal - discount) : null;
 
       document.getElementById('co-subtotal').textContent = formatPriceOrDash(subtotal);
-      document.getElementById('co-discount').textContent = discount === null ? '-' : (discount > 0 ? `- ${formatPriceOrDash(discount)}` : '-');
+      document.getElementById('co-discount').textContent = (discount === null || discount === 0) ? 'Rp.-' : `- ${formatPriceOrDash(discount)}`;
       document.getElementById('co-total').textContent = formatPriceOrDash(total);
 
       document.getElementById('co-package-highlights').innerHTML = `
@@ -2615,7 +2615,7 @@
           ${pkg.options.map((opt, idx) => `
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Harga Durasi ${opt.label} (IDR — kosongkan untuk "-")</label>
-              <input type="number" step="10000" value="${opt.price ?? ''}" placeholder="-" onchange="updatePackagePrice('${pkg.id}', ${idx}, this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900" />
+              <input type="number" step="10000" value="${opt.price ?? ''}" placeholder="Rp.-" onchange="updatePackagePrice('${pkg.id}', ${idx}, this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900" />
             </div>
           `).join('')}
         </div>
